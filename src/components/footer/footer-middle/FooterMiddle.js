@@ -1,4 +1,4 @@
-import { Divider, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import { Box, Stack } from "@mui/system";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,7 @@ import { useDispatch } from "react-redux";
 import { setAllData } from "redux/slices/storeRegistrationData";
 import RouteLink from "components/common/RouteLink";
 import { Facebook, Instragram } from "./Icon";
-import CustomImageContainer from "../../CustomImageContainer";
+import FooterLogoLockup from "../FooterLogoLockup";
 import AppLinks from "./AppLinks";
 import RouteLinks from "./RouteLinks";
 
@@ -47,12 +47,12 @@ const BadgeStrip = ({ configData, t }) => {
   items.push({
     key: "support",
     label: t("24/7 Support"),
-    icon: <HeadsetMicIcon sx={{ fontSize: 24 }} />,
+    icon: <HeadsetMicIcon sx={{ fontSize: { xs: 20, md: 24 } }} />,
   });
   items.push({
     key: "delivery",
     label: t("Reliable Delivery"),
-    icon: <LocalShippingIcon sx={{ fontSize: 24 }} />,
+    icon: <LocalShippingIcon sx={{ fontSize: { xs: 20, md: 24 } }} />,
   });
   return (
     <Box
@@ -75,8 +75,9 @@ const BadgeStrip = ({ configData, t }) => {
             justifyContent="center"
             sx={{
               flex: 1,
-              px: "4px",
+              px: { xs: "2px", md: "4px" },
               width: "100%",
+              minWidth: 0,
               ...(index > 0 && {
                 borderLeft: "1px solid",
                 borderColor: "#9db9d9",
@@ -88,11 +89,13 @@ const BadgeStrip = ({ configData, t }) => {
             </Box>
             <Typography
               sx={{
-                fontSize: "11px",
+                fontSize: { xs: "9px", md: "11px" },
                 fontWeight: 700,
                 color: "primary.main",
                 textAlign: "center",
                 lineHeight: 1.2,
+                letterSpacing: "-0.25px",
+                whiteSpace: "nowrap",
               }}
             >
               {item.label}
@@ -115,8 +118,8 @@ const BadgeStrip = ({ configData, t }) => {
   );
 };
 
-const CardLink = ({ label, href, onClick }) => (
-  <RouteLink href={href} onClick={onClick}>
+const CardLink = ({ label, href, onClick, external }) => (
+  <RouteLink href={href} onClick={onClick} external={external}>
     <Typography
       component="span"
       sx={{
@@ -138,56 +141,14 @@ const CardLink = ({ label, href, onClick }) => (
   </RouteLink>
 );
 
-const sharedRowCell = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  textAlign: "center",
-  minWidth: 0,
-  minHeight: 56,
-  px: 1,
-  fontSize: 13,
-  fontWeight: 700,
-  lineHeight: 1.3,
-  color: "primary.main",
-  overflowWrap: "anywhere",
+const formatPhoneDisplay = (phone) => {
+  if (!phone) return phone;
+  const digits = String(phone).replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("507")) {
+    return `+507 ${digits.slice(3, 7)}-${digits.slice(7)}`;
+  }
+  return String(phone).trim();
 };
-
-const FooterRow = ({ items }) => (
-  <Box
-    sx={{
-      display: "grid",
-      width: "100%",
-      gridTemplateColumns:
-        items.length > 1
-          ? "minmax(0,1fr) 1px minmax(0,1fr)"
-          : "minmax(0,1fr)",
-    }}
-  >
-    {items.map((item, i) => [
-      i > 0 && (
-        <Divider
-          key="divider"
-          orientation="vertical"
-          flexItem
-          sx={{ borderColor: "#9db9d9" }}
-        />
-      ),
-      <RouteLink
-        key={item.label}
-        href={item.href}
-        external={item.external}
-        onClick={item.onClick}
-      >
-        <Box component="span" sx={sharedRowCell}>
-          {item.label && <span>{item.label}</span>}
-          {item.value && <span>{item.value}</span>}
-        </Box>
-      </RouteLink>,
-    ])}
-  </Box>
-);
 
 const FooterMiddle = ({ configData, landingPageData }) => {
   const { t } = useTranslation();
@@ -208,36 +169,15 @@ const FooterMiddle = ({ configData, landingPageData }) => {
       landingPageData?.user_app_download_section?.download_user_app_links?.playstore_url_status,
   };
 
-  const partnerItems = [];
-  if (configData?.toggle_store_registration) {
-    partnerItems.push({
-      label: t("Become a Vendor owner"),
-      href: {
-        pathname: "/store-registration",
-        query: { active: "active" },
-      },
-      onClick: () => dispatch(setAllData(null)),
-    });
-  }
-  if (configData?.toggle_dm_registration) {
-    partnerItems.push({
-      label: t("Become a delivery man"),
-      href: "/deliveryman-registration",
-    });
-  }
-  const contactItems = [
-    {
-      label: t("Send us mails"),
-      value: configData?.email,
-      href: `mailto:${configData?.email}`,
-    },
-    {
-      label: t("Contact Us on WhatsApp"),
-      value: configData?.phone,
-      href: `https://wa.me/${configData?.phone?.replace(/\D/g, "")}`,
-      external: true,
-    },
-  ];
+  const emailHref = `mailto:${configData?.email}`;
+  const emailLabel = `${t("Email Us")}: ${configData?.email ?? ""}`;
+  const whatsappHref = `https://wa.me/${configData?.phone?.replace(
+    /\D/g,
+    ""
+  )}`;
+  const whatsappLabel = `${t("Contact Us on WhatsApp")}: ${formatPhoneDisplay(
+    configData?.phone
+  )}`;
 
   return (
     <Box sx={{ width: "100%", maxWidth: "1312px", mx: "auto", px: 0 }}>
@@ -249,7 +189,7 @@ const FooterMiddle = ({ configData, landingPageData }) => {
           alignItems: "center",
         }}
       >
-        {/* Branded card (mock): logo, quick links, vendor/delivery, contact, social strip */}
+        {/* Branded card: logo, one quick-links list, social strip */}
         <Box
           sx={{
             width: "100%",
@@ -264,18 +204,7 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             gap: "13px",
           }}
         >
-          <Box sx={{ display: "flex", justifyContent: "center" }}>
-            <img
-              src="/logo.png"
-              alt="CENTER PTY"
-              style={{
-                width: "100%",
-                maxWidth: "340px",
-                height: "auto",
-                display: "block",
-              }}
-            />
-          </Box>
+          <FooterLogoLockup />
 
           <Box sx={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <Box
@@ -329,14 +258,27 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             {!isLoggedIn && (
               <CardLink label={t("Track Order")} href="/track-order" />
             )}
+            {configData?.toggle_store_registration && (
+              <CardLink
+                label={t("Become a Vendor Owner")}
+                href={{
+                  pathname: "/store-registration",
+                  query: { active: "active" },
+                }}
+                onClick={() => dispatch(setAllData(null))}
+              />
+            )}
+            {configData?.toggle_dm_registration && (
+              <CardLink
+                label={t("Become a Delivery Man")}
+                href="/deliveryman-registration"
+              />
+            )}
+            <CardLink label={emailLabel} href={emailHref} />
+            <CardLink label={whatsappLabel} href={whatsappHref} external />
           </Box>
 
           <Box sx={{ height: "1px", backgroundColor: "#9db9d9" }} />
-
-          <Stack spacing={3} sx={{ width: "100%" }}>
-            {partnerItems.length > 0 && <FooterRow items={partnerItems} />}
-            <FooterRow items={contactItems} />
-          </Stack>
 
           <BadgeStrip configData={configData} t={t} />
         </Box>
@@ -381,15 +323,7 @@ const FooterMiddle = ({ configData, landingPageData }) => {
         {/* Column 1: Brand + App */}
         <Stack gap="20px" sx={{ width: { md: "240px", lg: "320px" }, flexShrink: 0 }}>
           <Stack gap="16px">
-            <Box sx={{ img: { transition: "all ease 0.5s" }, "&:hover img": { transform: "scale(1.04)" } }}>
-              <CustomImageContainer
-                src="/logo.png"
-                alt="Center PTY"
-                width="auto"
-                height="36px"
-                objectfit="contain"
-              />
-            </Box>
+            <FooterLogoLockup compact justify="flex-start" />
             <Typography
               sx={{
                 fontSize: "14px",
@@ -438,20 +372,79 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             </Typography>
           </Box>
           <RouteLinks configData={configData} />
+          <RouteLink href={emailHref}>
+            <Typography component="span" sx={{
+                fontSize: "14px",
+                fontWeight: 400,
+                color: "neutral.1050",
+                letterSpacing: "-0.42px",
+                lineHeight: 1.2,
+                whiteSpace: "nowrap",
+                py: "6px",
+                cursor: "pointer",
+                "&:hover": { color: "primary.main" },
+              }}>
+              {emailLabel}
+            </Typography>
+          </RouteLink>
+          <RouteLink href={whatsappHref} external>
+            <Typography component="span" sx={{
+                fontSize: "14px",
+                fontWeight: 400,
+                color: "neutral.1050",
+                letterSpacing: "-0.42px",
+                lineHeight: 1.2,
+                whiteSpace: "nowrap",
+                py: "6px",
+                cursor: "pointer",
+                "&:hover": { color: "primary.main" },
+              }}>
+              {whatsappLabel}
+            </Typography>
+          </RouteLink>
+          {[
+            {
+              label: "Terms & Conditions",
+              href: "/terms-and-conditions",
+              show: true,
+            },
+            { label: "Privacy Policy", href: "/privacy-policy", show: true },
+            {
+              label: "Refund Policy",
+              href: "/refund-policy",
+              show: configData?.refund_policy !== 0,
+            },
+            {
+              label: "Cancellation Policy",
+              href: "/cancellation-policy",
+              show: configData?.cancelation_policy !== 0,
+            },
+            {
+              label: "Shipping Policy",
+              href: "/shipping-policy",
+              show: configData?.shipping_policy !== 0,
+            },
+          ]
+            .filter((item) => item.show)
+            .map((item) => (
+              <RouteLink key={item.href} href={item.href}>
+                <Typography component="span" sx={{
+                fontSize: "14px",
+                fontWeight: 400,
+                color: "neutral.1050",
+                letterSpacing: "-0.42px",
+                lineHeight: 1.2,
+                whiteSpace: "nowrap",
+                py: "6px",
+                cursor: "pointer",
+                "&:hover": { color: "primary.main" },
+              }}>
+                  {t(item.label)}
+                </Typography>
+              </RouteLink>
+            ))}
         </Stack>
 
-        <VerticalDivider />
-
-        {/* Column 3: Partner + Contact rows (shared mobile style, wider) */}
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Stack
-            spacing={3}
-            sx={{ width: "100%", height: "100%", justifyContent: "center" }}
-          >
-            {partnerItems.length > 0 && <FooterRow items={partnerItems} />}
-            <FooterRow items={contactItems} />
-          </Stack>
-        </Box>
       </Box>
 
       <Box sx={{ display: { xs: "none", md: "block" }, mt: "24px" }}>

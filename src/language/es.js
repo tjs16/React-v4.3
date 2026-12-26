@@ -224,7 +224,9 @@ export const spain = {
   "Become A Deliveryman": "كن موظف توصيل",
   "Become A Seller": "كن بائعا",
   "Become a Vendor owner": "Conviértete en propietario de un comercio",
-  "Become a delivery man": "كن رجل توصيل",
+  "Become a Vendor Owner": "Conviértete en propietario de un comercio",
+  "Become a delivery man": "Conviértete en repartidor",
+  "Become a Delivery Man": "Conviértete en repartidor",
   "Become a restaurant owner": "كن صاحب مطعم",
   "Become a store owner": "كن صاحب متجر",
   "Best Restaurants": "أفضل المطاعم",
@@ -1602,7 +1604,8 @@ export const spain = {
   "Send  Fastest Parcel Delivery": "Envía con la entrega de paquetes más rápida",
   "Send Massage": "Enviar mensaje",
   "Send To": "Send To",
-  "Send us mails": "أرسل لنا رسائل بريد إلكتروني",
+  "Send us mails": "Escríbenos por correo",
+  "Email Us": "Escríbenos por correo",
   "Send your parcel anywhere in country instantly & Safely": "أرسل طردك إلى أي مكان في البلد على الفور وبأمان",
   "Send your wallet money while order": "Envía dinero de tu billetera al realizar el pedido",
   "Sender": "Remitente",
@@ -3229,5 +3232,6 @@ export const spain = {
 "Contact Us on WhatsApp": "Contáctanos por WhatsApp",
 "Passport & Visa Services": "Servicios de pasaporte y visa",
 "Explore Passport & Visa Services": "Explora servicios de pasaporte y visa",
-"From {{count}} Passport & Visa Services": "De {{count}} servicios de pasaporte y visa"
+"From {{count}} Passport & Visa Services": "De {{count}} servicios de pasaporte y visa",
+"© 2026 CenterPTY.com. All rights reserved.": "© 2026 CenterPTY.com. Todos los derechos reservados."
 };

@@ -228,8 +228,10 @@ export const english = {
   "Be prepare to receive when they complete there first purchase": "Be prepare to receive when they complete there first purchase",
   "Become A Deliveryman": "Become A Deliveryman",
   "Become A Seller": "Become A Seller",
-  "Become a Vendor owner": "Become a Vendor owner",
-  "Become a delivery man": "Become a delivery man",
+  "Become a Vendor owner": "Become a Vendor Owner",
+  "Become a Vendor Owner": "Become a Vendor Owner",
+  "Become a delivery man": "Become a Delivery Man",
+  "Become a Delivery Man": "Become a Delivery Man",
   "Become a restaurant owner": "Become a restaurant owner",
   "Become a store owner": "Become a store owner",
   "Best Restaurants Near Your Location": "Best Restaurants Near Your Location",
@@ -1902,7 +1904,8 @@ export const english = {
   "Send Massage": "Send Massage",
   "Send Request": "Send Request",
   "Send To": "Send To",
-  "Send us mails": "Send us mails",
+  "Send us mails": "Email Us",
+  "Email Us": "Email Us",
   "Send your parcel anywhere in country instantly & Safely": "Send your parcel anywhere in country instantly & Safely",
   "Send your wallet money while order": "Send your wallet money while order",
   "Sender": "Sender",
@@ -3197,5 +3200,6 @@ export const english = {
 "Contact Us on WhatsApp": "Contact Us on WhatsApp",
 "Passport & Visa Services": "Passport & Visa Services",
 "Explore Passport & Visa Services": "Explore Passport & Visa Services",
-"From {{count}} Passport & Visa Services": "From {{count}} Passport & Visa Services"
+"From {{count}} Passport & Visa Services": "From {{count}} Passport & Visa Services",
+"© 2026 CenterPTY.com. All rights reserved.": "© 2026 CenterPTY.com. All rights reserved."
 };
