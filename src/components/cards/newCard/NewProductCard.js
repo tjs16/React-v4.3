@@ -533,6 +533,38 @@ export const CartControls = ({
   );
 };
 
+// Horizontal list tile: wishlist (top) + add/increment (bottom) at the right/end.
+const EndControls = ({ isWishlisted, onWishlist, cartProps }) => {
+  const theme = useTheme();
+  return (
+    <Box
+      sx={{
+        position: "relative",
+        flexShrink: 0,
+        width: "38px",
+        alignSelf: "stretch",
+      }}
+    >
+      <WishlistBtn
+        variant="horizontal"
+        onClick={onWishlist}
+        sx={{ width: 24, height: 24 }}
+      >
+        <i
+          className={isWishlisted ? "fi fi-sr-heart" : "fi fi-br-heart"}
+          style={{
+            fontSize: "13px",
+            lineHeight: 1,
+            display: "flex",
+            color: theme.palette.error.red,
+          }}
+        />
+      </WishlistBtn>
+      <CartControls isHorizontal {...cartProps} />
+    </Box>
+  );
+};
+
 // ─── ImageOverlay — non-pharmacy (halal, veg, wishlist, add/incdec) ──────────
 
 const ImageOverlay = ({
@@ -541,6 +573,7 @@ const ImageOverlay = ({
   isWishlisted,
   onWishlist,
   showVeg,
+  badgesOnly,
   ...cartProps
 }) => {
   const theme = useTheme();
@@ -623,6 +656,8 @@ const ImageOverlay = ({
           </BadgeWithTooltip>
         )}
       </Box>
+      {!badgesOnly && (
+        <>
       <WishlistBtn
         variant={isHorizontal ? "horizontal" : "vertical"}
         onClick={onWishlist}
@@ -639,6 +674,8 @@ const ImageOverlay = ({
         />
       </WishlistBtn>
       <CartControls isHorizontal={isHorizontal} {...cartProps} />
+        </>
+      )}
     </>
   );
 };
@@ -651,6 +688,7 @@ const PharmacyImageOverlay = ({
   item,
   isWishlisted,
   onWishlist,
+  badgesOnly,
   ...cartProps
 }) => {
   const theme = useTheme();
@@ -710,6 +748,8 @@ const PharmacyImageOverlay = ({
           </Box>
         )}
       </Box>
+      {!badgesOnly && (
+        <>
       <WishlistBtn
         variant={isHorizontal ? "horizontal" : "vertical"}
         onClick={onWishlist}
@@ -726,6 +766,8 @@ const PharmacyImageOverlay = ({
         />
       </WishlistBtn>
       <CartControls isHorizontal={isHorizontal} {...cartProps} />
+        </>
+      )}
     </>
   );
 };
@@ -758,7 +800,7 @@ export const InfoSection = ({
         overflow: "hidden",
         textOverflow: "ellipsis",
         display: "-webkit-box",
-        WebkitLineClamp: 2,
+        WebkitLineClamp: isHorizontal ? 2 : 4,
         WebkitBoxOrient: "vertical",
         unicodeBidi: "plaintext",
         textTransform: "capitalize",
@@ -814,6 +856,7 @@ export const InfoSection = ({
         ) : (
           nameTypography
         )}
+        {!isHorizontal && (item?.description || item?.short_description) && (<Typography sx={{ fontSize: "12px", color: "neutral.500", lineHeight: 1.25, overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{String(item?.description || item?.short_description).replace(/<[^>]*>/g, "")}</Typography>)}
         <Stack
           alignItems="baseline"
           gap="4px"
@@ -934,6 +977,7 @@ const PharmacyInfoSection = ({
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
+  const isPassportModule = (() => { try { const m = JSON.parse(localStorage.getItem("module") || "{}"); const n = String(m.module_name || "").toLowerCase(); return n.includes("passport") || n.includes("pasaporte") || n.includes("visa"); } catch (e) { return false; } })();
   const isStoreDetailsPage = router.pathname === "/store/[id]";
   const lanDirection = haveRtlLanguages.includes(i18n.language) ? "rtl" : "ltr";
   const { ref: nameRef, isEllipsed } = useTextEllipsis(item?.name);
@@ -950,7 +994,7 @@ const PharmacyInfoSection = ({
         overflow: "hidden",
         textOverflow: "ellipsis",
         display: "-webkit-box",
-        WebkitLineClamp: 1,
+        WebkitLineClamp: isHorizontal ? 1 : 3,
         WebkitBoxOrient: "vertical",
         unicodeBidi: "plaintext",
         textTransform: "capitalize",
@@ -1074,6 +1118,7 @@ const PharmacyInfoSection = ({
             </Typography>
           )}
         </Stack>
+        {!isHorizontal && (item?.description || item?.short_description) && (<Typography sx={{ fontSize: "12px", color: "neutral.500", lineHeight: 1.25, overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{String(item?.description || item?.short_description).replace(/<[^>]*>/g, "")}</Typography>)}
         <Stack sx={{ flexDirection: "column", gap: "4px" }}>
           <Stack
             direction="row"
@@ -1130,7 +1175,7 @@ const PharmacyInfoSection = ({
                   letterSpacing: "-0.42px",
                 }}
               >
-                {t("From {{count}} Pharmacies", { count: item?.store_count })}
+                {isPassportModule ? t("From {{count}} Passport & Visa Services", { count: item?.store_count }) : t("From {{count}} Pharmacies", { count: item?.store_count })}
               </Typography>
               <i
                 className="fi fi-rr-angle-small-right"
@@ -1934,14 +1979,14 @@ const NewProductCard = ({
         if (isProductExist) {
           setOpenVariationModal(true);
         } else {
-          handleServiceRedirect(item, router);
+          dispatch({ type: ACTION.setOpenModal, payload: true });
         }
       } else {
         addToCartHandler();
       }
     } else if (item?.module_type === "ecommerce") {
       if (item?.variations?.length > 0 || item?.has_variant) {
-        handleProductRedirect(item, router);
+        dispatch({ type: ACTION.setOpenModal, payload: true });
       } else {
         addToCartHandler();
       }
@@ -2176,6 +2221,7 @@ const NewProductCard = ({
               }}
             />
             <PharmacyImageOverlay
+              badgesOnly
               isHorizontal={false}
               discountText={discountText}
               item={item}
@@ -2184,6 +2230,7 @@ const NewProductCard = ({
               {...cartControlProps}
             />
           </ImageContainer>
+          <Box sx={{ display: "flex", flexDirection: "row", alignItems: "flex-start", width: "100%" }}>
           <PharmacyInfoSection
             isHorizontal={false}
             item={item}
@@ -2196,6 +2243,8 @@ const NewProductCard = ({
               dispatch({ type: ACTION.setOpenModal, payload: true })
             }
           />
+          <EndControls isWishlisted={isWishlisted} onWishlist={toggleWishlist} cartProps={cartControlProps} />
+          </Box>
         </Box>
       )}
 
@@ -2228,16 +2277,6 @@ const NewProductCard = ({
             ...horizontalStyle,
           }}
         >
-          <PharmacyInfoSection
-            isHorizontal
-            item={item}
-            isStore={isStore}
-            subName={subName}
-            companyName={companyName}
-            displayPrice={displayPrice}
-            originalPrice={originalPrice}
-            isAlternativeMedicine={isAlternativeMedicine}
-          />
           <ImageContainer
             variant="horizontal"
             className="card-img-h"
@@ -2270,15 +2309,22 @@ const NewProductCard = ({
                 transition: "opacity 0.3s ease",
               }}
             />
-            <PharmacyImageOverlay
-              isHorizontal
-              discountText={discountText}
-              item={item}
-              isWishlisted={isWishlisted}
-              onWishlist={toggleWishlist}
-              {...cartControlProps}
-            />
           </ImageContainer>
+          <PharmacyInfoSection
+            isHorizontal
+            item={item}
+            isStore={isStore}
+            subName={subName}
+            companyName={companyName}
+            displayPrice={displayPrice}
+            originalPrice={originalPrice}
+            isAlternativeMedicine={isAlternativeMedicine}
+          />
+          <EndControls
+            isWishlisted={isWishlisted}
+            onWishlist={toggleWishlist}
+            cartProps={cartControlProps}
+          />
         </Box>
       )}
 
@@ -2324,6 +2370,7 @@ const NewProductCard = ({
               }}
             />
             <ImageOverlay
+              badgesOnly
               isHorizontal={false}
               item={item}
               isWishlisted={isWishlisted}
@@ -2337,6 +2384,7 @@ const NewProductCard = ({
               {...cartControlProps}
             />
           </ImageContainer>
+          <Box sx={{ display: "flex", flexDirection: "row", alignItems: "flex-start", width: "100%" }}>
           <InfoSection
             isHorizontal={false}
             item={item}
@@ -2346,6 +2394,8 @@ const NewProductCard = ({
             discountText={discountText}
             t={t}
           />
+          <EndControls isWishlisted={isWishlisted} onWishlist={toggleWishlist} cartProps={cartControlProps} />
+          </Box>
         </Box>
       )}
 
@@ -2378,15 +2428,6 @@ const NewProductCard = ({
             ...horizontalStyle,
           }}
         >
-          <InfoSection
-            isHorizontal
-            item={item}
-            isStore={isStore}
-            displayPrice={displayPrice}
-            originalPrice={originalPrice}
-            discountText={discountText}
-            t={t}
-          />
           <ImageContainer
             variant="horizontal"
             className="card-img-h"
@@ -2419,20 +2460,21 @@ const NewProductCard = ({
                 transition: "opacity 0.3s ease",
               }}
             />
-            <ImageOverlay
-              isHorizontal
-              item={item}
-              isWishlisted={isWishlisted}
-              onWishlist={toggleWishlist}
-              showVeg={
-                !!configData?.toggle_veg_non_veg &&
-                getCurrentModuleType() !== ModuleTypes.SERVICE &&
-                item?.module_type !== ModuleTypes.SERVICE &&
-                getCurrentModuleType() === ModuleTypes.FOOD
-              }
-              {...cartControlProps}
-            />
           </ImageContainer>
+          <InfoSection
+            isHorizontal
+            item={item}
+            isStore={isStore}
+            displayPrice={displayPrice}
+            originalPrice={originalPrice}
+            discountText={discountText}
+            t={t}
+          />
+          <EndControls
+            isWishlisted={isWishlisted}
+            onWishlist={toggleWishlist}
+            cartProps={cartControlProps}
+          />
         </Box>
       )}
 

@@ -363,7 +363,6 @@ const NewNavBar = ({ configData }) => {
 
   useEffect(() => {
     if (moduleType) {
-      dispatch(clearCartGroups());
       moduleType === "rental" ? bookingRefetch() : cartListRefetch();
     }
   }, [moduleType]);

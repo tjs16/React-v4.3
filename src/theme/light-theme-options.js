@@ -35,7 +35,7 @@ const background = {
 const divider = "#E6E8F0";
 
 const primary = {
-  main: "#039D55",
+  main: "#1d49ad",
   deep: "#026034",
   light: "#EBFDF2",
   dark: "#1c6641",
@@ -46,13 +46,13 @@ const primary = {
   customType3: "#29CE00",
   overLay: "#000000",
   lite: "rgba(3, 157, 85, 0.1)",
-  icon: "#039D55",
+  icon: "#1d49ad",
 };
 const moduleTheme = {
-  pharmacy: "#039D55",
-  ecommerce: "#039D55",
-  food: "#039D55",
-  parcel: "#039D55",
+  pharmacy: "#1d49ad",
+  ecommerce: "#1d49ad",
+  food: "#1d49ad",
+  parcel: "#1d49ad",
 };
 const horizontalCardBG = "#E4FFF3";
 

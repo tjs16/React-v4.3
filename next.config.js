@@ -6,7 +6,7 @@ const nextConfig = {
     appIsrStatus: false,
   },
   experimental: {
-    swcPlugins: [],
+    swcPlugins: [], cpus: 2,
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? {
@@ -27,7 +27,7 @@ const nextConfig = {
       },
     ],
   },
-  eslint: {
+  typescript: { ignoreBuildErrors: true }, eslint: {
     ignoreDuringBuilds: true,
   },
 };

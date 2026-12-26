@@ -3,12 +3,16 @@ import {
   getCurrentModuleType,
 } from "./getCurrentModuleType";
 
-export const getCartListModuleWise = (cartList) => {
-  if (!cartList?.length) return [];
+export const getCartListModuleWise = (cartlist) => {
+  if (!cartlist?.length) return [];
   const currentModuleId = getCurrentModuleId();
-  return cartList.filter(
-    (cart) =>
-      cart?.module?.id === currentModuleId ||
-      cart?.module_id === currentModuleId
-  );
+  if (currentModuleId == null) return cartlist;
+  const currentModuleType = getCurrentModuleType();
+  return cartlist.filter((cart) => {
+    const mid = cart?.module?.id ?? cart?.module_id;
+    if (mid != null && String(mid) === String(currentModuleId)) return true;
+    if (mid == null && currentModuleType && cart?.module_type) return String(cart.module_type) === String(currentModuleType);
+    if (mid == null && currentModuleType && cart?.module?.type) return String(cart.module.type) === String(currentModuleType);
+    return false;
+  });
 };

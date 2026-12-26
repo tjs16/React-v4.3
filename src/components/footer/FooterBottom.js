@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { IconButton, NoSsr, Typography, useTheme } from "@mui/material";
 import { Box, Stack } from "@mui/system";
 import { t } from "i18next";
@@ -13,6 +14,7 @@ import {
 
 const FooterBottom = ({ configData }) => {
   const theme = useTheme();
+  const [policyOpen, setPolicyOpen] = useState(false);
 
   const iconHandler = (name) => {
     switch (name) {
@@ -137,8 +139,8 @@ const FooterBottom = ({ configData }) => {
           {socialIcons}
           <Stack gap="12px" alignItems="center">
             <CustomImageContainer
-              src={configData?.logo_full_url}
-              alt={configData?.business_name}
+              src="/logo.png"
+              alt="Center PTY"
               width="auto"
               height="16px"
               objectfit="contain"
@@ -157,7 +159,8 @@ const FooterBottom = ({ configData }) => {
               {configData?.footer_text}
             </Typography>
           </Stack>
-          {policyLinks({ mobile: true })}
+          <Box onClick={() => setPolicyOpen(!policyOpen)} sx={{ cursor: "pointer", py: "4px" }}><Typography sx={{ fontSize: "14px", fontWeight: 600, color: "neutral.1050" }}>{t("Policies")}</Typography></Box>
+        {policyOpen && policyLinks({ mobile: true })}
         </Stack>
 
         {/* ── DESKTOP ── */}

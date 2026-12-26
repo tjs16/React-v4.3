@@ -64,7 +64,9 @@ class CustomDocument extends Document {
             src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"
             async
           />
-          <meta name="theme-color" content="#111827" />
+          <meta name="theme-color" content="#1d49ad" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/logo.png" />
 
           {/* ✅ Analytics scripts */}
           {analyticsConfig.google_tag_manager && (

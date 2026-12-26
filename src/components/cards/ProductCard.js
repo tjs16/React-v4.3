@@ -122,9 +122,6 @@ export const CardWrapper = styled(Card)(
         theme.palette.mode !== "dark"
           ? ` 0px 10px 20px 0px ${alpha(theme.palette.neutral[1000], 0.1)}`
           : "0px 10px 20px 0px rgba(88, 110, 125, 0.10)",
-      img: {
-        transform: "scale(1.05)",
-      },
     },
 
     "&:hover .MuiTypography-subtitle1, &:hover .name": {},
@@ -418,7 +415,7 @@ const ProductCard = (props) => {
   const addToCart = (e) => {
     if (item?.module_type === "ecommerce") {
       if (item?.variations?.length > 0 || item?.has_variant) {
-        handleProductRedirect(item, router);
+        e.stopPropagation(); dispatch({ type: ACTION.setOpenModal, payload: true });
       } else {
         e.stopPropagation();
         addToCartHandler();
@@ -1086,7 +1083,7 @@ const ProductCard = (props) => {
   };
 
   const handleHoverOnCartIcon = (value) => {
-    dispatch({ type: ACTION.setIsTransformed, payload: value });
+    dispatch({ type: ACTION.setIsTransformed, payload: value && window.matchMedia("(hover: hover) and (pointer: fine)").matches });
   };
 
   return (
@@ -1182,13 +1179,13 @@ const ProductCard = (props) => {
             onMouseEnter={() =>
               dispatch({
                 type: ACTION.setIsTransformed,
-                payload: true,
+                payload: window.matchMedia("(hover: hover) and (pointer: fine)").matches,
               })
             }
             onMouseDown={() =>
               dispatch({
                 type: ACTION.setIsTransformed,
-                payload: true,
+                payload: window.matchMedia("(hover: hover) and (pointer: fine)").matches,
               })
             }
             onMouseLeave={() =>

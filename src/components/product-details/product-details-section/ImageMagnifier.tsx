@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Props {
   /** Full image URL to display and zoom. */
@@ -32,6 +32,25 @@ const ImageMagnifier = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [origin, setOrigin] = useState("50% 50%");
   const [isZooming, setIsZooming] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(false);
+
+  const hasFinePointer = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  useEffect(() => {
+    if (!showOverlay) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowOverlay(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [showOverlay]);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -44,11 +63,13 @@ const ImageMagnifier = ({
   if (!src) return null;
 
   return (
+    <>
     <Box
       ref={containerRef}
-      onMouseEnter={() => setIsZooming(true)}
+      onMouseEnter={() => { if (hasFinePointer()) setIsZooming(true); }}
       onMouseLeave={() => setIsZooming(false)}
       onMouseMove={handleMove}
+        onClick={() => setShowOverlay(true)}
       sx={{
         position: "relative",
         width: "100%",
@@ -77,6 +98,44 @@ const ImageMagnifier = ({
         }}
       />
     </Box>
+    {showOverlay && (
+  <Box
+    onClick={() => setShowOverlay(false)}
+    sx={{
+      position: "fixed", inset: 0, zIndex: 1300,
+      backgroundColor: "rgba(0, 0, 0, 0.9)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      overflow: "auto", touchAction: "pinch-zoom",
+    }}
+  >
+    <Box
+      component="img"
+      src={src}
+      alt={alt}
+      draggable={false}
+      onClick={(event) => event.stopPropagation()}
+      sx={{
+        maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto",
+        objectFit: "contain", display: "block", touchAction: "pinch-zoom",
+      }}
+    />
+        <Box
+      component="button"
+      type="button"
+      aria-label="Close image"
+      onClick={() => setShowOverlay(false)}
+      sx={{
+        position: "fixed", top: 16, right: 16, width: 44, height: 44,
+        borderRadius: "50%", border: "none",
+        backgroundColor: "rgba(255, 255, 255, 0.95)", color: "#000",
+        fontSize: "20px", lineHeight: 1, cursor: "pointer", zIndex: 1301,
+      }}
+    >
+      X
+    </Box>
+  </Box>
+)}
+    </>
   );
 };
 

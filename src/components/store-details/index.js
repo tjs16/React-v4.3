@@ -236,6 +236,7 @@ const StoreDetails = ({ storeDetails, configData }) => {
   }, []);
 
   const moduleType = getCurrentModuleType();
+  const isPassportModule = (() => { try { const m = JSON.parse(localStorage.getItem("module") || "{}"); const n = String(m.module_name || "").toLowerCase(); return n.includes("passport") || n.includes("pasaporte") || n.includes("visa"); } catch (e) { return false; } })();
 
   const mergeFoodVariationsWithSelection = (template, rowVariation) => {
     if (!Array.isArray(template)) return [];
@@ -447,7 +448,7 @@ const StoreDetails = ({ storeDetails, configData }) => {
       />
       {configData?.prescription_order_status &&
       storeDetails?.prescription_order &&
-      getCurrentModuleType() === "pharmacy" ? (
+      getCurrentModuleType() === "pharmacy" && !isPassportModule ? (
         <Prescription
           expanded={expanded}
           storeId={storeDetails?.id}
@@ -475,7 +476,7 @@ const StoreDetails = ({ storeDetails, configData }) => {
             />
             {configData?.prescription_order_status &&
             storeDetails?.prescription_order &&
-            getCurrentModuleType() === "pharmacy" ? (
+            getCurrentModuleType() === "pharmacy" && !isPassportModule ? (
               <Prescription
                 expanded={expanded}
                 storeId={storeDetails?.id}
@@ -718,7 +719,7 @@ const StoreDetails = ({ storeDetails, configData }) => {
                   onClick={() => setCartDrawerOpen(true)}
                   variant="contained"
                   sx={{
-                    backgroundColor: "#1E9657",
+                    backgroundColor: "#1d49ad",
                     color: "#fff",
                     textTransform: "none",
                     fontWeight: 700,
@@ -728,7 +729,7 @@ const StoreDetails = ({ storeDetails, configData }) => {
                     py: 1.25,
                     boxShadow: "none",
                     "&:hover": {
-                      backgroundColor: "#187C49",
+                      backgroundColor: "#2a5cc4",
                       boxShadow: "none",
                     },
                   }}

@@ -189,8 +189,7 @@ const AllCartDrawer = ({ open, onClose, cartData = [], refetch }) => {
 
   const handleViewCart = (store) => {
     onClose();
-    handleStoreRedirect(store, router);
-  };
+};
 
   return (
     <>

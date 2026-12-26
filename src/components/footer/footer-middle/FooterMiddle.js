@@ -22,6 +22,7 @@ const HorizontalDivider = () => (
 const FooterMiddle = ({ configData, landingPageData }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
 
   const appLinkData = {
     app_store_link:
@@ -47,8 +48,8 @@ const FooterMiddle = ({ configData, landingPageData }) => {
         {/* Brand + App */}
         <Stack gap="16px" alignItems="center" sx={{ width: "100%" }}>
           <CustomImageContainer
-            src={configData?.logo_full_url}
-            alt={configData?.business_name}
+            src="/logo.png"
+            alt="Center PTY"
             width="auto"
             height="36px"
             objectfit="contain"
@@ -83,26 +84,6 @@ const FooterMiddle = ({ configData, landingPageData }) => {
 
         <HorizontalDivider />
 
-        {/* Quick Links */}
-        <Stack gap="0px" alignItems="center" sx={{ width: "100%" }}>
-          <Box sx={{ py: "8px", height: "36px", display: "flex", alignItems: "center" }}>
-            <Typography
-              sx={{
-                fontSize: "18px",
-                fontWeight: 700,
-                color: "neutral.500",
-                letterSpacing: "-0.54px",
-                lineHeight: 1.1,
-              }}
-            >
-              {t("Quick Links")}
-            </Typography>
-          </Box>
-          <RouteLinks configData={configData} centered />
-        </Stack>
-
-        <HorizontalDivider />
-
         {/* Contact Info — flex-wrap 2+1 */}
         <Box
           sx={{
@@ -118,7 +99,7 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             <SomeInfo
               image={ractangle}
               alt="mail"
-              title="Send us mails"
+              title="Email us"
               info={configData?.email}
               t={t}
               href={`mailto:${configData?.email}`}
@@ -128,26 +109,36 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             <SomeInfo
               image={phone}
               alt="phone"
-              title="Contact us"
+              title="Call us"
               info={configData?.phone}
               t={t}
               href={`tel:${configData?.phone}`}
             />
           </Box>
-          <Box sx={{ flex: "1 0 0", minWidth: "140px" }} onClick={() => setOpen(true)}>
-            <SomeInfo
-              image={magnifying}
-              alt="location"
-              title="Find us here"
-              info={configData?.address}
-              t={t}
-              href={false}
-            />
           </Box>
-        </Box>
       </Stack>
 
-      {/* ── DESKTOP LAYOUT ── */}
+      <HorizontalDivider />
+
+        {/* Quick Links */}
+        <Stack gap="0px" alignItems="center" sx={{ width: "100%" }}>
+          <Box onClick={() => setWorkOpen(!workOpen)} sx={{ py: "8px", height: "36px", display: "flex", alignItems: "center", cursor: "pointer" }}>
+            <Typography
+              sx={{
+                fontSize: "18px",
+                fontWeight: 700,
+                color: "neutral.500",
+                letterSpacing: "-0.54px",
+                lineHeight: 1.1,
+              }}
+            >
+              {t("Work with us")}
+            </Typography>
+          </Box>
+          {workOpen && (<><RouteLinks configData={configData} centered /><Typography onClick={() => setOpen(true)} sx={{ fontSize: "14px", color: "neutral.500", textAlign: "center", cursor: "pointer", py: "8px" }}>{t("Find us here")}: {configData?.address}</Typography></>)}
+        </Stack>
+
+        {/* ── DESKTOP LAYOUT ── */}
       <Box
         sx={{
           display: { xs: "none", md: "flex" },
@@ -161,8 +152,8 @@ const FooterMiddle = ({ configData, landingPageData }) => {
           <Stack gap="16px">
             <Box sx={{ img: { transition: "all ease 0.5s" }, "&:hover img": { transform: "scale(1.04)" } }}>
               <CustomImageContainer
-                src={configData?.logo_full_url}
-                alt={configData?.business_name}
+                src="/logo.png"
+                alt="Center PTY"
                 width="auto"
                 height="36px"
                 objectfit="contain"
@@ -236,7 +227,7 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             <SomeInfo
               image={ractangle}
               alt="mail"
-              title="Send us mails"
+              title="Email us"
               info={configData?.email}
               t={t}
               href={`mailto:${configData?.email}`}
@@ -246,7 +237,7 @@ const FooterMiddle = ({ configData, landingPageData }) => {
             <SomeInfo
               image={phone}
               alt="phone"
-              title="Contact us"
+              title="Call us"
               info={configData?.phone}
               t={t}
               href={`tel:${configData?.phone}`}

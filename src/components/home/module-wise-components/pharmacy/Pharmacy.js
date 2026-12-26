@@ -46,6 +46,7 @@ const Pharmacy = ({ configData, routeSection }) => {
     router.push("/profile?page=prescription-orders&module=pharmacy");
   }, [router]);
   const token = getToken();
+  const isPassportModule = (() => { try { const m = JSON.parse(localStorage.getItem("module") || "{}"); const n = String(m.module_name || "").toLowerCase(); return n.includes("passport") || n.includes("pasaporte") || n.includes("visa"); } catch (e) { return false; } })();
   const [isVisited, setIsVisited] = useState(false);
   const { orderDetailsModalOpen } = useSelector((state) => state.utilsData);
   const [storeData, setStoreData] = React.useState([]);
@@ -95,7 +96,7 @@ const Pharmacy = ({ configData, routeSection }) => {
         />
       </S>
 
-      {configData?.prescription_order_status ? (
+      {!isPassportModule && configData?.prescription_order_status ? (
         <S>
           <CustomContainer noMobilePadding>
             <PrescriptionOrderSection
@@ -112,7 +113,7 @@ const Pharmacy = ({ configData, routeSection }) => {
             paddingRight: "0 !important",
           }}
         >
-          <CommonConditions title={t("Shop By Conditions")} />
+          {!isPassportModule && (<CommonConditions title={t("Shop By Conditions")} />)}
         </CustomContainer>
       </S>
 
@@ -162,7 +163,7 @@ const Pharmacy = ({ configData, routeSection }) => {
           >
             <QuickDeliverySection
               title={t("Quick & Emergency Delivery")}
-              subtitle={t("Get fastest order from your nearby pharmacies.")}
+              subtitle={isPassportModule ? t("Passport, visa and document services delivered across Panama.") : t("Get fastest order from your nearby pharmacies.")}
               cardVariant="withItems"
             />
           </CustomContainer>
@@ -186,8 +187,8 @@ const Pharmacy = ({ configData, routeSection }) => {
             }}
           >
             <TrendingBites
-              title={t("Health Highlights")}
-              subtitle={t("Essential medicines & health products")}
+              title={isPassportModule ? t("Passport & Visa Services") : t("Health Highlights")}
+              subtitle={isPassportModule ? t("Passport, visa and document services delivered across Panama.") : t("Essential medicines & health products")}
             />
           </CustomContainer>
         </LazySection>
@@ -243,7 +244,7 @@ const Pharmacy = ({ configData, routeSection }) => {
                 paddingRight: "0 !important",
               }}
             >
-              <VerifiedPharmacies />
+              {!isPassportModule && <VerifiedPharmacies />}
             </CustomContainer>
           </LazySection>
         </S>
@@ -273,7 +274,7 @@ const Pharmacy = ({ configData, routeSection }) => {
               paddingRight: "0 !important",
             }}
           >
-            <SelfCareOTCSection />
+            {!isPassportModule && <SelfCareOTCSection />}
           </CustomContainer>
         </LazySection>
       </S>
@@ -302,7 +303,7 @@ const Pharmacy = ({ configData, routeSection }) => {
       <S>
         <LazySection skeleton={<SliderShimmer variant="store" />}>
           <CustomContainer>
-            <Stores title={t("Explore Pharmacy")} />
+            <Stores title={isPassportModule ? t("Explore Passport & Visa Services") : t("Explore Pharmacy")} />
           </CustomContainer>
         </LazySection>
       </S>

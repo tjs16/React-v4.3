@@ -44,7 +44,8 @@ const PillTabs = ({
 }) => {
   const theme = useTheme();
   const currentModule = getCurrentModuleType();
-  const activeMenus = ModuleWiseMenu[currentModule] ?? menus;
+  const isPassportModule = (() => { try { const m = JSON.parse(localStorage.getItem("module") || "{}"); const n = String(m.module_name || "").toLowerCase(); return n.includes("passport") || n.includes("pasaporte") || n.includes("visa"); } catch (e) { return false; } })();
+  const activeMenus = (ModuleWiseMenu[currentModule] ?? menus).filter((m) => !(isPassportModule && m.value === "rx_accepted"));
 
   const { mobileTabsRef, desktopTabsRef, scrollTabIntoView, getTabsContainerProps } =
     useScrollableTabs(activeMenus?.length);

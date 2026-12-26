@@ -208,7 +208,7 @@ const HORIZONTAL_ROWS = {
 
 // ─── BundleImageGridHorizontal — 1 / 2 / 3 / 4+ layouts for the horizontal card
 
-const BundleImageGridHorizontal = ({ images, alt, cartControlProps }) => {
+const BundleImageGridHorizontal = ({ images, alt, cartControlProps, hideCartControls }) => {
   const theme = useTheme();
   // See BundleImageGrid above — no filtering, so the tile count still
   // matches the bundle's actual item count when images are missing.
@@ -231,7 +231,7 @@ const BundleImageGridHorizontal = ({ images, alt, cartControlProps }) => {
           height="126"
           objectFit="cover"
         />
-        <CartControls isHorizontal {...cartControlProps} />
+        {!hideCartControls && (<CartControls isHorizontal {...cartControlProps} />)}
       </ImageContainer>
     );
   }
@@ -319,7 +319,7 @@ const BundleImageGridHorizontal = ({ images, alt, cartControlProps }) => {
         </Box>
       )}
 
-      <CartControls isHorizontal {...cartControlProps} />
+      {!hideCartControls && (<CartControls isHorizontal {...cartControlProps} />)}
     </Box>
   );
 };
@@ -538,6 +538,11 @@ const BundleProductCard = ({
             ...horizontalStyle,
           }}
         >
+          <BundleImageGridHorizontal
+            images={bundleImages}
+            alt={item?.name}
+            cartControlProps={cartControlProps} hideCartControls
+          />
           <InfoSection
             isHorizontal
             item={item}
@@ -547,11 +552,9 @@ const BundleProductCard = ({
             discountText={discountText}
             t={t}
           />
-          <BundleImageGridHorizontal
-            images={bundleImages}
-            alt={item?.name}
-            cartControlProps={cartControlProps}
-          />
+          <Box sx={{ position: "relative", flexShrink: 0, width: "38px", alignSelf: "stretch" }}>
+            <CartControls isHorizontal {...cartControlProps} />
+          </Box>
         </Box>
       ) : (
         <Box
