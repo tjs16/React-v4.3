@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { Box, NoSsr, Stack, Typography, useTheme } from "@mui/material";
 import { useRouter } from "next/router";
@@ -11,6 +11,9 @@ import { getToken } from "helper-functions/getToken";
 import WishListCardView from "../wishlist";
 import ProfileDrawer from "./ProfileDrawer";
 import NextImage from "components/NextImage";
+import AllCartDrawer from "./new-navbar/AllCartDrawer";
+import { getCartListModuleWise } from "helper-functions/getCartListModuleWise";
+import useGetGroupedCart from "api-manage/hooks/react-query/add-cart/useGetGroupedCart";
 
 const AuthModal = dynamic(() => import("components/auth/AuthModal"));
 
@@ -22,10 +25,10 @@ const NAV_ITEMS = [
     path: "/home",
   },
   {
-    key: "offers",
-    label: t("Offers"),
-    icon: "fi fi-rr-badge-percent",
-    path: "/home/offers",
+    key: "cart",
+    label: t("Cart"),
+    icon: "fi fi-rr-shopping-cart",
+    openCart: true,
   },
   {
     key: "orders",
@@ -56,6 +59,17 @@ const BottomNav = () => {
   const { selectedModule } = useSelector((state) => state.utilsData);
   const currentModuleType =
     selectedModule?.module_type ?? getCurrentModuleType();
+  const { cartList } = useSelector((state) => state.cart);
+  const { refetch: cartListRefetch } = useGetGroupedCart();
+  const [cartOpen, setCartOpen] = useState(false);
+  // Live badge — same count the header cart icon and floating View Cart
+  // button use (current-module items only; hidden when zero).
+  const cartCount = useMemo(() => {
+    if (getCurrentModuleType() === ModuleTypes.RENTAL) {
+      return cartList?.carts?.length || 0;
+    }
+    return getCartListModuleWise(cartList)?.length || 0;
+  }, [cartList]);
   const [wishListOpen, setWishListOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -68,12 +82,8 @@ const BottomNav = () => {
       // params (e.g. ?module=) are fine either way.
       return router.pathname === "/home";
     }
-    if (item.key === "offers") {
-      const slug = router.query?.slug;
-      const sectionSlug = Array.isArray(slug) ? slug[0] : slug;
-      return (
-        router.pathname === "/home/[...slug]" && sectionSlug === "offers"
-      );
+    if (item.openCart) {
+      return cartOpen;
     }
     if (item.openWishlist) {
       return router.pathname === "/home/wishlist";
@@ -98,6 +108,10 @@ const BottomNav = () => {
   };
 
   const handleClick = (item) => {
+    if (item.openCart) {
+      setCartOpen(true);
+      return;
+    }
     if (item.openProfile) {
       if (getToken()) {
         router.push("/profile");
@@ -149,7 +163,7 @@ const BottomNav = () => {
           sx={{ flex: 1, width: "100%", px: 0 }}
         >
           {NAV_ITEMS.filter((item) => {
-            if (item.key === "offers") {
+            if (item.key === "cart") {
               return ![
                 ModuleTypes.RIDE,
                 ModuleTypes.RENTAL,
@@ -233,6 +247,7 @@ const BottomNav = () => {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
+                      position: "relative",
                     }}
                   >
                     <i
@@ -244,6 +259,29 @@ const BottomNav = () => {
                         color,
                       }}
                     />
+                    {item.key === "cart" && cartCount > 0 && (
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          top: "-6px",
+                          right: "-10px",
+                          minWidth: "16px",
+                          height: "16px",
+                          px: "4px",
+                          borderRadius: "8px",
+                          backgroundColor: "primary.main",
+                          color: "common.white",
+                          fontSize: "10px",
+                          fontWeight: 700,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          lineHeight: 1,
+                        }}
+                      >
+                        {cartCount > 99 ? "99+" : cartCount}
+                      </Box>
+                    )}
                   </Box>
                 )}
                 <Typography
@@ -276,6 +314,13 @@ const BottomNav = () => {
         open={profileOpen}
         onClose={() => setProfileOpen(false)}
         onSignInClick={() => setAuthOpen(true)}
+      />
+
+      <AllCartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        cartData={cartList}
+        refetch={cartListRefetch}
       />
 
       {authOpen && (
