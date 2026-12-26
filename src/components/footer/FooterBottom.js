@@ -1,66 +1,12 @@
 import { useState } from "react";
-import { IconButton, NoSsr, Typography, useTheme } from "@mui/material";
+import { NoSsr, Typography } from "@mui/material";
 import { Box, Stack } from "@mui/system";
 import { t } from "i18next";
 import CustomImageContainer from "../CustomImageContainer";
 import RouteLink from "components/common/RouteLink";
-import {
-  Facebook,
-  Instragram,
-  LinkedIn,
-  Pinterest,
-  Twitter,
-} from "./footer-middle/Icon";
 
 const FooterBottom = ({ configData }) => {
-  const theme = useTheme();
   const [policyOpen, setPolicyOpen] = useState(false);
-
-  const iconHandler = (name) => {
-    switch (name) {
-      case "facebook":
-        return <Facebook />;
-      case "instagram":
-        return <Instragram />;
-      case "twitter":
-        return <Twitter />;
-      case "linkedin":
-        return <LinkedIn />;
-      case "pinterest":
-        return <Pinterest />;
-      default:
-        return <Twitter />;
-    }
-  };
-
-  const socialIcons = (
-    <Stack
-      direction="row"
-      alignItems="center"
-      gap="16px"
-      sx={{ flexShrink: 0 }}
-    >
-      {configData?.social_media?.map((item, index) => (
-        <RouteLink key={index} href={item.link} external>
-          <IconButton
-            component="span"
-            sx={{
-              padding: 0,
-              color: theme.palette.primary.icon,
-              transition: "all ease 0.3s",
-              "&:hover": {
-                transform: "scale(1.14)",
-                color: theme.palette.primary.main,
-                backgroundColor: "transparent",
-              },
-            }}
-          >
-            {iconHandler(item.name)}
-          </IconButton>
-        </RouteLink>
-      ))}
-    </Stack>
-  );
 
   const policyLinks = ({ mobile } = {}) => (
     <Box
@@ -136,7 +82,6 @@ const FooterBottom = ({ configData }) => {
             px: "16px",
           }}
         >
-          {socialIcons}
           <Stack gap="12px" alignItems="center">
             <CustomImageContainer
               src="/logo.png"
@@ -176,7 +121,6 @@ const FooterBottom = ({ configData }) => {
             gap: "48px",
           }}
         >
-          {socialIcons}
 
           <Typography
             sx={{

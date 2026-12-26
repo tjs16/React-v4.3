@@ -3222,6 +3222,11 @@ export const spain = {
 "Policies": "Políticas",
 "Email us": "Escríbenos",
 "Call us": "Llámanos",
+"24/7 Support": "Soporte 24/7",
+"Reliable Delivery": "Entrega confiable",
+"Facebook": "Facebook",
+"Instagram": "Instagram",
+"Contact Us on WhatsApp": "Contáctanos por WhatsApp",
 "Passport & Visa Services": "Servicios de pasaporte y visa",
 "Explore Passport & Visa Services": "Explora servicios de pasaporte y visa",
 "From {{count}} Passport & Visa Services": "De {{count}} servicios de pasaporte y visa"

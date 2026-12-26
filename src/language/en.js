@@ -3190,6 +3190,11 @@ export const english = {
 "Policies": "Policies",
 "Email us": "Email us",
 "Call us": "Call us",
+"24/7 Support": "24/7 Support",
+"Reliable Delivery": "Reliable Delivery",
+"Facebook": "Facebook",
+"Instagram": "Instagram",
+"Contact Us on WhatsApp": "Contact Us on WhatsApp",
 "Passport & Visa Services": "Passport & Visa Services",
 "Explore Passport & Visa Services": "Explore Passport & Visa Services",
 "From {{count}} Passport & Visa Services": "From {{count}} Passport & Visa Services"
