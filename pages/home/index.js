@@ -52,6 +52,12 @@ const Home = ({ metaData, configData }) => {
   }, [selectedModule?.module_type]);
   const isRideModule = currentModuleType === ModuleTypes.RIDE;
   const isServiceModule = currentModuleType === ModuleTypes.SERVICE;
+  // Dash sends ai_chat_status (1/0). Hide the floating AI chat launcher
+  // when it is explicitly off; missing/unknown keeps the previous behavior.
+  const isAiChatEnabled =
+    configData?.ai_chat_status !== 0 &&
+    configData?.ai_chat_status !== false &&
+    configData?.ai_chat_status !== "0";
 
   const [happyHourActive, setHappyHourActive] = useState(false);
   const handleHappyHourActiveChange = useCallback(
@@ -104,7 +110,7 @@ const Home = ({ metaData, configData }) => {
           landingPageData={dataLanding}
         />
       </MainLayout>
-      {!isRideModule && (
+      {!isRideModule && isAiChatEnabled && (
         <AiChatBotLauncher happyHourBannerActive={happyHourActive} />
       )}
     </>
