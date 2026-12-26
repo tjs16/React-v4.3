@@ -271,7 +271,7 @@ const StickyCartBar = ({
         "&:hover": {
           boxShadow: "none",
           backgroundColor: inStock
-            ? theme.palette.primary.dark
+            ? "#2C58C6"
             : alpha(theme.palette.error.main, 0.18),
         },
         "&.Mui-disabled": {
@@ -324,7 +324,7 @@ const StickyCartBar = ({
         "&:hover": {
           boxShadow: "none",
           backgroundColor: inStock
-            ? theme.palette.primary.dark
+            ? "#2C58C6"
             : alpha(theme.palette.error.main, 0.18),
         },
         "&.Mui-disabled": {

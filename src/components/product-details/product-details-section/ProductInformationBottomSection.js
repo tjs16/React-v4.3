@@ -245,7 +245,7 @@ const ProductInformationBottomSection = ({
     color: theme.palette.whiteContainer.main,
     "&:hover": {
       boxShadow: "none",
-      backgroundColor: theme.palette.primary.dark,
+      backgroundColor: "#2C58C6",
     },
   };
 

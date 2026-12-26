@@ -11,11 +11,7 @@ const AllStore = ({ configData }) => {
       <CssBaseline />
       <SEO
         title={configData ? `Store` : "Loading..."}
-        image={`${getImageUrl(
-          { value: configData?.logo_storage },
-          "logo_full_url",
-          configData
-        )}/${configData?.fav_icon}`}
+        image="/logo.png"
         businessName={configData?.business_name}
       />
 

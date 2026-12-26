@@ -104,7 +104,7 @@ const SEO = ({
   const metaTitle = title || siteName;
   const metaDescription = description || "";
   // Crawlers and link previews need an absolute https URL.
-  const metaImage = toAbsoluteUrl(image || configData?.logo_full_url, origin);
+  const metaImage = toAbsoluteUrl(image || "/logo.png", origin);
 
   return (
     <>
@@ -124,10 +124,10 @@ const SEO = ({
         {metaImage ? (
           <meta
             itemProp="image"
-            content={metaImage || configData?.logo_full_url}
+            content={metaImage || "/logo.png"}
           />
         ) : (
-          <meta itemProp="image" content={configData?.logo_full_url} />
+          <meta itemProp="image" content="/logo.png" />
         )}
 
         {/* Open Graph meta tags for Facebook */}

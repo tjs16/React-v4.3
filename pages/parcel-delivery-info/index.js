@@ -28,11 +28,7 @@ const Index = () => {
       <SEO
         configData={configData}
         title={configData ? `Parcel Deliver information` : "Loading..."}
-        image={`${getImageUrl(
-          { value: configData?.logo_storage },
-          "logo_full_url",
-          configData
-        )}/${configData?.fav_icon}`}
+        image="/logo.png"
         businessName={configData?.business_name}
       />
       <MainLayout configData={configData} landingPageData={landingPageData}>

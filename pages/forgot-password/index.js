@@ -29,11 +29,7 @@ const index = () => {
       <CssBaseline />
       <SEO
         title={configData ? `Forgot password` : "Loading..."}
-        image={`${getImageUrl(
-          { value: configData?.logo_storage },
-          "business_logo_url",
-          configData
-        )}/${configData?.fav_icon}`}
+        image="/logo.png"
         businessName={configData?.business_name}
         configData={configData}
       />

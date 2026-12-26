@@ -62,7 +62,7 @@ const InfoCard = ({
       return userList?.receiver?.image_full_url;
     }
     if (userList?.receiver_type === "admin") {
-      return configData?.logo_full_url;
+      return "/logo.png";
     }
   };
 

@@ -21,7 +21,7 @@ const TrackOrder = ({ configData }) => {
     <div>
       <CssBaseline />
       <SEO
-        image={`${configData?.base_urls?.logo_full_url}/${configData?.fav_icon}`}
+        image="/logo.png"
         businessName={configData?.business_name}
         configData={configData}
       />

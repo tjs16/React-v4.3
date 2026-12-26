@@ -36,9 +36,9 @@ const divider = "#E6E8F0";
 
 const primary = {
   main: "#1d49ad",
-  deep: "#026034",
+  deep: "#122E6E",
   light: "#EBFDF2",
-  dark: "#1c6641",
+  dark: "#173A8A",
   semiLight: "#E4FFF3",
   contrastText: "#FFFFFF",
   customType1: "#0DCB72",

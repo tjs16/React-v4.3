@@ -384,11 +384,11 @@ const Chatting = ({ configData }) => {
       return receiver?.receiver?.image_full_url;
     } else if (receiver?.receiver_type === "delivery_man") {
       return receiver?.receiver?.image_full_url;
-    } else return configData?.logo_full_url;
+    } else return "/logo.png";
   };
   const userImage =
     receiverType === "admin"
-      ? configData?.logo_full_url
+      ? "/logo.png"
       : deliveryInfo?.image_full_url
       ? deliveryInfo?.image_full_url
       : receiverImage

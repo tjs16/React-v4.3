@@ -15,7 +15,7 @@ const Index = ({ configData ,metaData}) => {
   const metadata = processMetadata(metaData, {
     title: metaData?.title ||` refund policy - ${configData?.business_name}`,
     description: metaData?.description || '',
-    image: `${metaData?.image || configData?.logo_full_url}`,
+    image: `${metaData?.image || "/logo.png"}`,
     robotsMeta: metaData?.robotsMeta || ''
   })
 

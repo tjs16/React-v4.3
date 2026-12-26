@@ -108,7 +108,7 @@ const ModuleWiseNav = (props) => {
 			}}
 		>
 			<CustomLogo
-				atlText="logo"
+				atlText="Center PTY"
 				logoImg={favIcon}
 				width="150px"
 				height="40px"

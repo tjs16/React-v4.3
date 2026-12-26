@@ -45,8 +45,8 @@ const roundStackTwo = "rgba(255, 255, 255, 0.06)";
 const primary = {
   main: "#1d49ad",
   light: "#909BEF",
-  dark: "#1c6641",
-  deep: "#026034",
+  dark: "#173A8A",
+  deep: "#122E6E",
   contrastText: neutral[900],
   semiLight: "#E4FFF3",
   overLay: "#000000",

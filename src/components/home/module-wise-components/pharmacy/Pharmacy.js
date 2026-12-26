@@ -162,7 +162,7 @@ const Pharmacy = ({ configData, routeSection }) => {
             }}
           >
             <QuickDeliverySection
-              title={t("Quick & Emergency Delivery")}
+              title={isPassportModule ? t("Passport & Visa Services") : t("Quick & Emergency Delivery")}
               subtitle={isPassportModule ? t("Passport, visa and document services delivered across Panama.") : t("Get fastest order from your nearby pharmacies.")}
               cardVariant="withItems"
             />

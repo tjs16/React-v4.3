@@ -35,7 +35,7 @@ const buildFallbackMeta = (
   return {
     title: cleanParts.join(" - "),
     description: "",
-    image: configData?.logo_full_url || "",
+    image: "/logo.png",
     robotsMeta: null,
   };
 };

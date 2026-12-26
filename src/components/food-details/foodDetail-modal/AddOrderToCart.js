@@ -35,7 +35,7 @@ const AddOrderToCart = (props) => {
     color: theme.palette.background.paper,
     "&:hover": {
       boxShadow: "none",
-      backgroundColor: theme.palette.primary.dark,
+      backgroundColor: "#2C58C6",
     },
     "&.Mui-disabled": {
       color: theme.palette.text.secondary,

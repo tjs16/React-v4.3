@@ -34,7 +34,7 @@ const StorePage = ({ configData, providerDetails, distance }) => {
     providerDetails?.meta_title || providerDetails?.name
   } - ${configData?.business_name}`;
   const metaImage =
-    providerDetails?.meta_image_full_url || configData?.logo_full_url;
+    providerDetails?.meta_image_full_url || "/logo.png";
 
   const manageVisitedStores = () => {
     const key = "visitedStores";

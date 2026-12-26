@@ -44,7 +44,7 @@ const ChatMessage = (props) => {
 			conversationData?.conversation?.receiver_type === "delivery_man"
 		) {
 			return conversationData.conversation?.sender?.image_full_url;
-		} else return configData?.logo_full_url;
+		} else return "/logo.png";
 	};
 
 	const customerImageUrl = configData?.base_urls?.customer_image_url;
@@ -57,7 +57,7 @@ const ChatMessage = (props) => {
 		userType = conversationData?.conversation?.sender?.id;
 		userImage =
 			receiverType === "admin"
-				? configData?.fav_icon
+				? "/favicon.png"
 				: conversationData?.conversation?.receiver?.image;
 		senderImage = conversationData?.conversation?.sender?.image;
 	} else {

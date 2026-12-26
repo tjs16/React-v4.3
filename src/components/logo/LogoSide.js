@@ -10,8 +10,8 @@ const LogoSide = ({ configData, width, height, objectFit }) => {
       justifyContent="flex-start"
     >
       <CustomLogo
-        atlText="logo"
-        logoImg={configData?.logo_full_url}
+        atlText="Center PTY"
+        logoImg="/logo.png"
         width={width}
         height={height}
         objectFit={objectFit}

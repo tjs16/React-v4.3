@@ -22,7 +22,7 @@ const Index = ({ metaData, configData }) => {
   const metadata = processMetadata(metaData, {
     title: metaData?.title || `Deliveryman Registration - ${configData?.business_name}`,
     description: metaData?.description || '',
-    image: `${metaData?.image || configData?.logo_full_url}`,
+    image: `${metaData?.image || "/logo.png"}`,
     robotsMeta: metaData?.robotsMeta || ''
   })
   return (

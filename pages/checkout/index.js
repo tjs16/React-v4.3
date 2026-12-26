@@ -169,11 +169,7 @@ const CheckOutPage = () => {
       <SEO
         configData={configData}
         title={configData ? `Checkout` : "Loading..."}
-        image={`${getImageUrl(
-          { value: configData?.logo_storage },
-          "business_logo_url",
-          configData
-        )}/${configData?.fav_icon}`}
+        image="/logo.png"
         businessName={configData?.business_name}
       />
 

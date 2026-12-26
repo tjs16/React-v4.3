@@ -93,10 +93,10 @@ const AddUserInfo = ({ formSubmitHandler, loginInfo, isLoading, userInfo }) => {
       >
         <CustomStackFullWidth alignItems="center">
           <CustomImageContainer
-            src={configData?.logo_full_url}
+            src="/logo.png"
             maxWidth="300px"
             height="50px"
-            alt="Logo"
+            alt="Center PTY"
             objectfit="contain"
           />
         </CustomStackFullWidth>

@@ -40,7 +40,7 @@ const Index = ({ providerMetaData, providerDetails, configData }) => {
         image={
           providerMetaData?.meta_image ||
           providerMetaData?.logo ||
-          configData?.logo_full_url
+          "/logo.png"
         }
         businessName={configData?.business_name}
         configData={configData}

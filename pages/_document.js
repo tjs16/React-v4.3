@@ -66,7 +66,7 @@ class CustomDocument extends Document {
           />
           <meta name="theme-color" content="#1d49ad" />
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/logo.png" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
 
           {/* ✅ Analytics scripts */}
           {analyticsConfig.google_tag_manager && (

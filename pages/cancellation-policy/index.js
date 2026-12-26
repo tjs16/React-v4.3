@@ -15,7 +15,7 @@ const Index = ({ configData,metaData }) => {
   const metadata = processMetadata(metaData, {
     title: metaData?.title ||` Cancellation policy - ${configData?.business_name}`,
     description: metaData?.description || '',
-    image: `${metaData?.image || configData?.logo_full_url}`,
+    image: `${metaData?.image || "/logo.png"}`,
     robotsMeta: metaData?.robotsMeta || ''
   })
   // Fetch cancellation policy data using the custom hook

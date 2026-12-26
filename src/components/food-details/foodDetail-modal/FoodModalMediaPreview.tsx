@@ -1,9 +1,7 @@
 import { Box } from "@mui/material";
 import React, { useEffect, useRef, useState } from "react";
 import CustomSlider from "components/common/CustomSlider";
-import CustomImageContainerJs from "../../CustomImageContainer";
-
-const CustomImageContainer = CustomImageContainerJs as React.FC<any>;
+import ImageMagnifier from "../../product-details/product-details-section/ImageMagnifier";
 
 const buildEmbedAutoplayUrl = (url?: string | null): string | undefined => {
   if (!url) return undefined;
@@ -115,15 +113,17 @@ const FoodModalMediaPreview = ({
 
   if (!hasVideo && images.length <= 1) {
     return (
-      <CustomImageContainer
-        src={images[0]}
-        borderRadius={borderRadius}
-        width="100%"
-        height={height}
-        alt={alt}
-        objectfit="cover"
-        aspectRatio={aspectRatio}
-      />
+      <Box
+        sx={{
+          width: "100%",
+          height,
+          aspectRatio,
+          borderRadius,
+          overflow: "hidden",
+        }}
+      >
+        <ImageMagnifier src={images[0] || ""} alt={alt} radius={borderRadius} />
+      </Box>
     );
   }
 
@@ -218,15 +218,17 @@ const FoodModalMediaPreview = ({
           item.kind === "video" ? (
             videoSlide
           ) : (
-            <CustomImageContainer
-              src={item.src}
-              borderRadius={borderRadius}
-              width="100%"
-              height={height}
-              alt={alt}
-              objectfit="cover"
-              aspectRatio={aspectRatio}
-            />
+            <Box
+              sx={{
+                width: "100%",
+                height,
+                aspectRatio,
+                borderRadius,
+                overflow: "hidden",
+              }}
+            >
+              <ImageMagnifier src={item.src || ""} alt={alt} radius={borderRadius} />
+            </Box>
           )
         }
         arrowVariant="inline"

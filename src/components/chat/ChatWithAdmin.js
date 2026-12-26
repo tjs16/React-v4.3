@@ -30,8 +30,8 @@ const ChatWithAdmin = ({ handleChannelOnClick, configData }) => {
       {/* Plain image, not a circular avatar: the business logo is a wide
           wordmark, so a round crop cut it down to its middle characters. */}
       <CustomImageContainer
-        src={configData?.logo_full_url}
-        alt={configData?.business_name}
+        src="/logo.png"
+        alt="Center PTY"
         width="64px"
         height="48px"
         objectfit="contain"

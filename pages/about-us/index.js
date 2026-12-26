@@ -16,7 +16,7 @@ const Index = ({ configData, metaData }) => {
   const metadata = processMetadata(metaData, {
     title: `About us - ${configData?.business_name}`,
     description: "",
-    image: configData?.logo_full_url,
+    image: "/logo.png",
   });
 
   useEffect(() => {
